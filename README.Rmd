@@ -9,6 +9,7 @@ comparison <- read.csv("output/published_regression_comparison.csv")
 precision <- read.csv("output/precision_ladder.csv")
 precision_boot <- read.csv("output/precision_wild_bootstrap.csv")
 precision_cells <- read.csv("output/precision_cells.csv")
+ihds_cells <- read.csv("output/ihds_primary_support.csv")
 ihds_precision <- read.csv("output/ihds_inference_ladder.csv")
 precision_row <- function(method, contrast = "buyer_gap", table = precision) {
   row <- table[table$method == method & table$contrast == contrast, ]
@@ -44,12 +45,15 @@ association, with substantial uncertainty about its magnitude.
 
 The outcome is money from crops sold per acre owned. Physical yields, profits and losses caused
 by caste barriers require additional evidence. The buyer interaction is positive and statistically significant after removing any one
-village, but the data do not establish that the village gap is larger for buyers than for pump owners.
+village, but the data do not establish that the village gap is larger for buyers without pumps than for pump owners who do not buy water.
 
 ![Buyer and owner interactions, with their direct comparison](figs/buyers-and-owners.png)
 
 The points are the village-dominance interactions for water buyers and pump owners in Table 4(2),
 and their difference. All use the same 1,295 households and village-clustered 95% t intervals.
+The [`r sum(precision_cells$households[precision_cells$water_status == "both"])` households](output/precision_cells.csv)
+who both buy water and own a pump contribute to the fit. For them the model adds both
+interactions to the baseline village gap.
 A significant buyer interaction and an insignificant owner interaction do not establish a
 difference between them: the direct test has p = `r num(contrast$p[3], 3)`.
 
@@ -69,7 +73,9 @@ missing survey-to-Census crosswalk prevents historical checks.
 | IV interaction, village pairs bootstrap | 95% percentile interval [₹`r num(boot$percentile_lower[boot$term == "dlbuywater"], 0)`, ₹`r num(boot$percentile_upper[boot$term == "dlbuywater"], 0)`] | [Full-procedure bootstrap](output/iv_pairs_bootstrap.csv) |
 | Three published sample sizes | 1,295 printed; 1,127, 1,122, and 1,127 used | [Sample comparison](output/published_sample_comparison.csv) |
 
-## Outcome units and magnitude Anderson describes lower-caste water buyers as having
+## Outcome units and magnitude
+
+Anderson describes lower-caste water buyers as having
 45% higher agricultural yields in lower-caste-dominated villages (p. 253). The supplied program
 reproduces rupee coefficients but does not show the calculation behind that percentage. The paper's
 45% statement has no accompanying percentage confidence interval. We therefore report the
@@ -85,11 +91,17 @@ uncertainty belongs alongside the substantive buyer comparison.
 
 The correction for limited village information (CR2 with Satterthwaite inference) gives about
 **`r num(corrected_buyer$df, 0)` degrees of freedom** for Anderson's buyer gap. The corresponding
-IHDS calculation has **`r num(ihds_buyer$df, 1)`**, because its relevant comparison cells are much
-sparser. These are contrast-specific calibrations of uncertainty, not counts of villages. Anderson
-has nonowner buyers in `r precision_cells$villages[precision_cells$dominance == 0 & precision_cells$water_status == "buyer"]`
-upper-dominated and `r precision_cells$villages[precision_cells$dominance == 1 & precision_cells$water_status == "buyer"]`
-lower-dominated villages. The original sample therefore has broader buyer support than IHDS.
+IHDS calculation has **`r num(ihds_buyer$df, 1)`**. These degrees of freedom
+determine the critical value for each interval. The number of villages alone cannot explain the difference.
+
+In [Anderson’s sample](output/precision_cells.csv), nonowner buyers appear in
+`r precision_cells$villages[precision_cells$dominance == 0 & precision_cells$water_status == "buyer"]` upper-dominated and
+`r precision_cells$villages[precision_cells$dominance == 1 & precision_cells$water_status == "buyer"]` lower-dominated villages.
+In the [India Human Development Survey (IHDS)](output/ihds_primary_support.csv), they appear in
+`r ihds_cells$villages[ihds_cells$dominance == 0 & ihds_cells$water_status == "buyer"]` upper-caste-majority and
+`r ihds_cells$villages[ihds_cells$dominance == 1 & ihds_cells$water_status == "buyer"]` OBC-majority villages.
+OBC stands for Other Backward Classes.
+The later sample has fewer villages on the upper-caste side and more on the other side.
 
 A separate 9,999-draw wild village bootstrap gives a full buyer-gap interval of
 **₹`r num(bootstrap_buyer$lower, 0)`–₹`r num(bootstrap_buyer$upper, 0)`**. The ordinary and

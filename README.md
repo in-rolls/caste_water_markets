@@ -17,12 +17,15 @@ association, with substantial uncertainty about its magnitude.
 
 The outcome is money from crops sold per acre owned. Physical yields, profits and losses caused
 by caste barriers require additional evidence. The buyer interaction is positive and statistically significant after removing any one
-village, but the data do not establish that the village gap is larger for buyers than for pump owners.
+village, but the data do not establish that the village gap is larger for buyers without pumps than for pump owners who do not buy water.
 
 ![Buyer and owner interactions, with their direct comparison](figs/buyers-and-owners.png)
 
 The points are the village-dominance interactions for water buyers and pump owners in Table 4(2),
 and their difference. All use the same 1,295 households and village-clustered 95% t intervals.
+The [61 households](output/precision_cells.csv)
+who both buy water and own a pump contribute to the fit. For them the model adds both
+interactions to the baseline village gap.
 A significant buyer interaction and an insignificant owner interaction do not establish a
 difference between them: the direct test has p = 0.454.
 
@@ -42,7 +45,9 @@ missing survey-to-Census crosswalk prevents historical checks.
 | IV interaction, village pairs bootstrap | 95% percentile interval [₹-395, ₹8,982] | [Full-procedure bootstrap](output/iv_pairs_bootstrap.csv) |
 | Three published sample sizes | 1,295 printed; 1,127, 1,122, and 1,127 used | [Sample comparison](output/published_sample_comparison.csv) |
 
-## Outcome units and magnitude Anderson describes lower-caste water buyers as having
+## Outcome units and magnitude
+
+Anderson describes lower-caste water buyers as having
 45% higher agricultural yields in lower-caste-dominated villages (p. 253). The supplied program
 reproduces rupee coefficients but does not show the calculation behind that percentage. The paper's
 45% statement has no accompanying percentage confidence interval. We therefore report the
@@ -58,11 +63,17 @@ uncertainty belongs alongside the substantive buyer comparison.
 
 The correction for limited village information (CR2 with Satterthwaite inference) gives about
 **33 degrees of freedom** for Anderson's buyer gap. The corresponding
-IHDS calculation has **6.8**, because its relevant comparison cells are much
-sparser. These are contrast-specific calibrations of uncertainty, not counts of villages. Anderson
-has nonowner buyers in 44
-upper-dominated and 42
-lower-dominated villages. The original sample therefore has broader buyer support than IHDS.
+IHDS calculation has **6.8**. These degrees of freedom
+determine the critical value for each interval. The number of villages alone cannot explain the difference.
+
+In [Anderson’s sample](output/precision_cells.csv), nonowner buyers appear in
+44 upper-dominated and
+42 lower-dominated villages.
+In the [India Human Development Survey (IHDS)](output/ihds_primary_support.csv), they appear in
+23 upper-caste-majority and
+56 OBC-majority villages.
+OBC stands for Other Backward Classes.
+The later sample has fewer villages on the upper-caste side and more on the other side.
 
 A separate 9,999-draw wild village bootstrap gives a full buyer-gap interval of
 **₹106–₹1,497**. The ordinary and
